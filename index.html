@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Start Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#DCC9A6 0%,#DCC9A6 70%,#B98552 70%,#8A5A30 100%);
+    font-family:Georgia, serif;
+    position:relative;
+}
+
+/* ساعة الحائط */
+.clock{
+    position:absolute;
+    top:70px; /* نزلت تحت */
+    right:140px;
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    background:#f8f4e8;
+    border:7px solid #333;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+
+.clock::before{
+    content:"";
+    position:absolute;
+    width:4px;
+    height:28px;
+    background:#333;
+    top:18px;
+    left:43px;
+    transform:rotate(25deg);
+    transform-origin:bottom;
+}
+
+.clock::after{
+    content:"";
+    position:absolute;
+    width:4px;
+    height:20px;
+    background:#333;
+    top:28px;
+    left:43px;
+    transform:rotate(120deg);
+    transform-origin:bottom;
+}
+
+/* لوحة ملاحظات */
+.notes{
+    position:absolute;
+    top:220px; /* نزلت تحت */
+    right:120px;
+    width:110px;
+    height:140px;
+    background:#c79b63;
+    border:5px solid #8B5A2B;
+    border-radius:8px;
+}
+
+.note1,.note2{
+    position:absolute;
+    width:35px;
+    height:35px;
+    top:20px;
+}
+
+.note1{
+    left:15px;
+    background:#f7b6b6;
+}
+
+.note2{
+    right:15px;
+    top:65px;
+    background:#fff1a8;
+}
+
+/* Blackboard */
+.board{
+    position:relative;
+    width:950px;
+    height:540px;
+    background:#1F4D32;
+    border:18px solid #8B5A2B;
+    border-radius:10px;
+    box-shadow:0 0 30px rgba(0,0,0,0.25);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* نبض المدرس */
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+    100%{transform:scale(1);}
+}
+
+.teacher{
+    position:absolute;
+    right:-100px;
+    bottom:-60px;
+    width:auto;
+    height:90vh;
+    z-index:10;
+    animation:pulse 2s infinite ease-in-out;
+}
+
+/* زر START */
+.start-btn{
+    width:300px;
+    height:100px;
+    border:none;
+    border-radius:25px;
+    background:#0F4C5C;
+    color:#F4C542;
+    font-size:50px;
+    font-weight:bold;
+    font-family:Georgia, serif;
+    cursor:pointer;
+    box-shadow:0 12px 20px rgba(0,0,0,0.3);
+    border:8px solid #F4C542;
+    transition:0.3s;
+}
+
+.start-btn:hover{
+    transform:scale(1.05);
+    background:#146275;
+}
+
+.start-btn:active{
+    transform:scale(0.96);
+}
+
+a{
+    text-decoration:none;
+    z-index:5;
+    display:flex;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock"></div>
+
+<div class="notes">
+    <div class="note1"></div>
+    <div class="note2"></div>
+</div>
+
+<div class="board">
+    <a href="page2.html">
+        <button class="start-btn">START</button>
+    </a>
+</div>
+
+<img src="teacher.png" class="teacher">
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering XOR Encryption - Comprehensive Lesson</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Verdana', sans-serif; background: #0a0a0a; overflow: hidden; }
+        
+        /* تحسين الخلفية العامة لتكون أكثر عمقاً */
+        .classroom { 
+            display: flex; 
+            width: 100%; 
+            height: 100vh; 
+            position: relative; 
+            background: radial-gradient(circle at center, #1c2833 0%, #0a0a0a 100%);
+            box-shadow: inset 0 0 200px rgba(0,0,0,0.9);
+        }
+
+        /* تحسين شكل السبورة */
+        .chalkboard {
+            position: absolute;
+            right: 40px; top: 40px; bottom: 40px; left: 520px; /* تم زيادة الهامش الأيسر ليتناسب مع حجم المدرس */
+            background-color: #0f2e25;
+            border: 18px solid #3e2723;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 120px rgba(0,0,0,0.9);
+            padding: 50px;
+            color: #fff;
+            overflow-y: auto;
+            border-image: linear-gradient(to bottom, #5d4037, #3e2723) 1;
+        }
+
+        /* تكبير حاوية المدرس */
+        .teacher-container { 
+            position: absolute; 
+            left: -50px; 
+            bottom: -20px; 
+            z-index: 100; 
+            width: 650px; /* تم تكبير العرض من 500px إلى 650px */
+        }
+        
+        .teacher-img { 
+            width: 100%; 
+            filter: drop-shadow(30px 0 50px rgba(0,0,0,0.8)); 
+            transform: scale(1.1); /* تكبير إضافي للصورة */
+            transform-origin: bottom center;
+        }
+
+        .step-content { display: none; animation: fadeIn 0.8s; }
+        .step-content.active { display: block; }
+
+        h1 { font-size: 2.8rem; color: #f1c40f; border-bottom: 3px double #fff; padding-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        h2 { font-size: 2.2rem; color: #2ecc71; margin-top: 25px; }
+        p, li { font-size: 1.5rem; line-height: 1.6; color: #ecf0f1; margin-bottom: 10px; }
+        
+        .code-box { 
+            background: rgba(0,0,0,0.7); 
+            padding: 25px; 
+            border-radius: 12px; 
+            border-left: 10px solid #f1c40f; 
+            font-family: 'Courier New', monospace; 
+            font-size: 1.3rem; 
+            margin: 20px 0; 
+            color: #58d68d;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .highlight { color: #f39c12; font-weight: bold; }
+
+        .controls { position: absolute; bottom: 40px; right: 60px; z-index: 200; display: flex; gap: 15px; }
+        .btn { padding: 15px 35px; font-size: 1.3rem; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        .btn-next { background: #f1c40f; color: #000; }
+        .btn-prev { background: #7f8c8d; color: #fff; }
+        .btn-quiz { background: #e67e22; color: #fff; display: none; border: 2px solid #fff; }
+        .btn:hover { transform: scale(1.05) translateY(-5px); opacity: 1; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="classroom">
+    <div class="teacher-container">
+        <img src="teacher.png" alt="Teacher" class="teacher-img">
+    </div>
+
+    <div class="chalkboard">
+        <div class="step-content active" id="step0">
+            <h1>Introduction to Cryptography</h1>
+            <p>Welcome, future engineers! Today we explore <span class="highlight">XOR Encryption</span>.</p>
+            <p>Encryption is the process of converting readable data into a secret format. Without the "Key", the data looks like garbage. XOR is one of the fastest and most elegant ways to achieve this in Python.</p>
+        </div>
+
+        <div class="step-content" id="step1">
+            <h2>1. Binary: The Language of Machines</h2>
+            <p>Everything in your computer (images, texts, videos) is stored as 0s and 1s.</p>
+            <ul>
+                <li><strong>Bit:</strong> A single 0 or 1.</li>
+                <li><strong>ASCII:</strong> A standard that gives every character a number. For example, 'A' is 65.</li>
+                <li><strong>Binary Conversion:</strong> 65 in binary is 01000001.</li>
+            </ul>
+            <p>Encryption works by changing these 0s and 1s using mathematical rules.</p>
+        </div>
+
+        <div class="step-content" id="step2">
+            <h2>2. The XOR Logic Table</h2>
+            <p>XOR (Exclusive OR) compares two bits and follows this strict rule:</p>
+            <div class="code-box">
+                1 XOR 1 = 0 (Same? Output 0)<br>
+                0 XOR 0 = 0 (Same? Output 0)<br>
+                1 XOR 0 = 1 (Different? Output 1)<br>
+                0 XOR 1 = 1 (Different? Output 1)
+            </div>
+            <p>In short: <span class="highlight">If the bits are different, you get 1. If they are the same, you get 0.</span></p>
+        </div>
+
+        <div class="step-content" id="step3">
+            <h2>3. The "Magic" of Reversibility</h2>
+            <p>Why do we use XOR specifically? Because it is <strong>Symmetric</strong>.</p>
+            <p>If you XOR a message with a key, you get a "Cipher". If you XOR that "Cipher" with the <strong>same key</strong> again, you get the original message back!</p>
+            <div class="code-box">
+                A (Message) ^ K (Key) = S (Secret)<br>
+                S (Secret) ^ K (Key) = A (Original Message)
+            </div>
+        </div>
+
+        <div class="step-content" id="step4">
+            <h2>4. Python Functions: ord() & chr()</h2>
+            <p>We cannot XOR a letter directly, we must use numbers:</p>
+            <ul>
+                <li><code>ord('B')</code>: Turns 'B' into 66.</li>
+                <li><code>chr(66)</code>: Turns 66 back into 'B'.</li>
+                <li><code>^</code>: This symbol is the XOR operator in Python.</li>
+            </ul>
+            <div class="code-box">
+                num = ord('A') ^ 10 # Math on the number 65<br>
+                result = chr(num)   # Back to character
+            </div>
+        </div>
+
+        <div class="step-content" id="step5">
+            <h2>5. Final Implementation</h2>
+            <p>Let's see a real example. If our Message is 'H' and Key is 15:</p>
+            <div class="code-box">
+                # Encryption<br>
+                cipher = chr(ord('H') ^ 15) # result is 'W'<br><br>
+                
+                # Decryption<br>
+                plain = chr(ord('W') ^ 15)  # result is 'H'
+            </div>
+            <p>Now you are ready to build your own secure messenger! Click below to test your knowledge.</p>
+            <button onclick="goToQuiz()" class="btn btn-quiz" style="display:inline-block; position:static;">Go to Final Quiz</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-prev" onclick="prevStep()">Previous</button>
+        <button class="btn btn-next" id="nextBtn" onclick="nextStep()">Next Slide</button>
+        <button onclick="goToQuiz()" id="quizBtnBottom" class="btn btn-quiz">Start Quiz</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 0;
+    const totalSteps = 6;
+
+    const speeches = [
+        "Welcome class. Today we're diving deep into the foundations of cybersecurity. We will learn XOR encryption. Imagine you have a secret message that you want to send to a friend, but you don't want anyone else to read it. Encryption is the art of scrambling that message into something that looks like nonsense, and today, you'll learn how Python does this with a very special mathematical operator called XOR.",
+        "To understand encryption, we must go down to the machine level. Computers don't know what the letter A or B is; they only know electricity. We represent this as binary code: zeros and ones. Every character on your keyboard has a unique number assigned to it called an ASCII value. For example, the capital letter A is 65. When we encrypt, we are actually playing a game with these zeros and ones to hide their original meaning.",
+        "Let's talk about the logic of XOR, which stands for Exclusive OR. It's a simple but powerful rule. Think of it like this: if you compare two bits and they are different, the result is one. But if they are the same—both zero or both one—the result is zero. This simple comparison allows us to flip bits in a way that is very hard to predict without knowing the secret key used during the process.",
+        "The reason cryptographers love XOR is its 'Reversibility'. Most math operations are one-way, but XOR is its own inverse. If you take your message and mix it with a key, you get a secret code. If you take that same secret code and mix it with the exact same key again, the original message magically appears! It's like having a key that locks and unlocks a door using the same turn. No other operation is this simple and effective.",
+        "In Python, we implement this using two essential functions. The O-R-D function converts a character into its numeric identity. You can't do math on letters, so we must turn them into numbers first. After we perform the XOR using the caret symbol—that's the little hat above the number 6 on your keyboard—we use the C-H-R function to turn that new number back into a secret character that we can send.",
+        "Let's look at the final code example. We take the letter H, XOR it with the number 15, and it transforms into a W. To a stranger, W is just a letter. But because you know the secret key is 15, you can XOR that W with 15 again to get your H back. You've now mastered the core concept of symmetric encryption! Are you ready for the quiz? Click the start quiz button to prove your skills."
+    ];
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85; 
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function nextStep() {
+        if (currentStep < totalSteps - 1) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep++;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            speak(speeches[currentStep]);
+
+            if (currentStep === totalSteps - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('quizBtnBottom').style.display = 'inline-block';
+            }
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep--;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            speak(speeches[currentStep]);
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('quizBtnBottom').style.display = 'none';
+        }
+    }
+
+    function goToQuiz() {
+        window.speechSynthesis.cancel();
+        window.location.href = 'quiz.html';
+    }
+
+    window.onload = () => {
+        setTimeout(() => speak(speeches[0]), 1000);
+    };
+</script>
+</body>
+</html>
